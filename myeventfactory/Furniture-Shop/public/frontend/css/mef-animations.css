@@ -1,0 +1,1627 @@
+/*
+ * ╔══════════════════════════════════════════════════════════════╗
+ * ║        MYEVENT FACTORY — PREMIUM ANIMATION THEME            ║
+ * ║        Smooth • Modern • Event-Inspired                     ║
+ * ╚══════════════════════════════════════════════════════════════╝
+ *
+ * TABLE OF CONTENTS:
+ *  01. CSS Custom Properties (Design Tokens)
+ *  02. Global Transitions & Resets
+ *  03. Page Load & Entry Animations
+ *  04. Floating Balloon Particles (Background Ambiance)
+ *  05. Preloader — Animated Event Theme
+ *  06. Header — Glass Morphism + Scroll Effect
+ *  07. Navigation — Link Hover & Active Animations
+ *  08. Hero / Carousel Enhancements
+ *  09. Section Reveal Animations (Scroll-triggered)
+ *  10. Product Cards — Hover Lift & Shine
+ *  11. Category Banners — Zoom & Overlay
+ *  12. Buttons — Ripple & Gradient Shift
+ *  13. Section Titles — Underline Draw
+ *  14. Services Strip — Icon Float
+ *  15. Footer — Fade-Up
+ *  16. Scroll-Up Button — Pulse
+ *  17. Notifications & Flash Messages
+ *  18. Keyframes Library
+ */
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  01. CSS CUSTOM PROPERTIES                              ║
+   ╚══════════════════════════════════════════════════════════╝ */
+:root {
+    /* These will be overridden by the theme injection in head.blade.php */
+    --primary:        #E11D48;
+    --accent:         #7C3AED;
+    --font-family:    'Inter', sans-serif;
+
+    /* Animation Speeds */
+    --anim-fast:      0.2s;
+    --anim-mid:       0.4s;
+    --anim-slow:      0.7s;
+    --anim-slower:    1.2s;
+    --anim-ease:      cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --anim-bounce:    cubic-bezier(0.34, 1.56, 0.64, 1);
+    --anim-spring:    cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* Shadows */
+    --shadow-sm:      0 2px 10px rgba(0,0,0,0.06);
+    --shadow-md:      0 8px 30px rgba(0,0,0,0.1);
+    --shadow-lg:      0 20px 60px rgba(0,0,0,0.15);
+    --shadow-primary: 0 8px 25px color-mix(in srgb, var(--primary) 35%, transparent);
+    --shadow-accent:  0 8px 25px color-mix(in srgb, var(--accent) 35%, transparent);
+
+    /* Glass */
+    --glass-bg:       rgba(255,255,255,0.08);
+    --glass-border:   rgba(255,255,255,0.15);
+    --glass-blur:     blur(12px);
+
+    /* Extended palette (matches head.blade.php) */
+    --primary-dark:   #BE123C;
+    --primary-light:  #FCE7F3;
+    --secondary:      #EC4899;
+    --accent-dark:    #6D28D9;
+    --accent-light:   #EDE9FE;
+    --gold:           #F59E0B;
+    --foreground:     #18181B;
+    --muted:          #71717A;
+    --border:         #E4E4E7;
+    --background:     #FAFAFA;
+    --surface:        #FFFFFF;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  02. GLOBAL TRANSITIONS & RESETS                        ║
+   ╚══════════════════════════════════════════════════════════╝ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family) !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+a,
+button,
+.btn,
+img,
+.single-product,
+.single-banner,
+.single-service,
+.shop-single-blog {
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  03. PAGE LOAD ENTRY ANIMATIONS                         ║
+   ╚══════════════════════════════════════════════════════════╝ */
+@keyframes mef-fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes mef-fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes mef-fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes mef-fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes mef-scaleIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+@keyframes mef-slideInUp {
+    from { opacity: 0; transform: translateY(60px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Scroll-reveal base state */
+.mef-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.7s var(--anim-ease), transform 0.7s var(--anim-ease);
+}
+.mef-reveal.mef-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.mef-reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.7s var(--anim-ease), transform 0.7s var(--anim-ease);
+}
+.mef-reveal-left.mef-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.mef-reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: opacity 0.7s var(--anim-ease), transform 0.7s var(--anim-ease);
+}
+.mef-reveal-right.mef-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+.mef-reveal-scale {
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.6s var(--anim-ease), transform 0.6s var(--anim-spring);
+}
+.mef-reveal-scale.mef-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Stagger delays for lists */
+.mef-stagger > *:nth-child(1)  { transition-delay: 0.05s; }
+.mef-stagger > *:nth-child(2)  { transition-delay: 0.12s; }
+.mef-stagger > *:nth-child(3)  { transition-delay: 0.19s; }
+.mef-stagger > *:nth-child(4)  { transition-delay: 0.26s; }
+.mef-stagger > *:nth-child(5)  { transition-delay: 0.33s; }
+.mef-stagger > *:nth-child(6)  { transition-delay: 0.40s; }
+.mef-stagger > *:nth-child(7)  { transition-delay: 0.47s; }
+.mef-stagger > *:nth-child(8)  { transition-delay: 0.54s; }
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  04. FLOATING BALLOON PARTICLES                         ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.mef-balloons-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.mef-balloon {
+    position: absolute;
+    bottom: -120px;
+    width: 40px;
+    height: 50px;
+    border-radius: 50%;
+    opacity: 0.07;
+    animation: mef-balloon-float linear infinite;
+    will-change: transform;
+}
+.mef-balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 16px;
+    background: currentColor;
+    opacity: 0.5;
+}
+
+.mef-balloon:nth-child(1)  { left:  5%; background: var(--primary);      width: 35px; height: 43px; animation-duration: 18s; animation-delay: 0s; }
+.mef-balloon:nth-child(2)  { left: 15%; background: var(--accent);       width: 28px; height: 36px; animation-duration: 22s; animation-delay: -5s; opacity: 0.05; }
+.mef-balloon:nth-child(3)  { left: 28%; background: var(--primary);      width: 45px; height: 55px; animation-duration: 16s; animation-delay: -2s; }
+.mef-balloon:nth-child(4)  { left: 42%; background: var(--gold);         width: 30px; height: 38px; animation-duration: 25s; animation-delay: -8s; opacity: 0.05; }
+.mef-balloon:nth-child(5)  { left: 57%; background: var(--primary);      width: 38px; height: 46px; animation-duration: 20s; animation-delay: -3s; }
+.mef-balloon:nth-child(6)  { left: 70%; background: var(--accent);       width: 25px; height: 32px; animation-duration: 28s; animation-delay: -10s; opacity: 0.04; }
+.mef-balloon:nth-child(7)  { left: 82%; background: var(--primary);      width: 42px; height: 52px; animation-duration: 19s; animation-delay: -6s; }
+.mef-balloon:nth-child(8)  { left: 92%; background: var(--gold);         width: 32px; height: 40px; animation-duration: 24s; animation-delay: -14s; opacity: 0.05; }
+
+@keyframes mef-balloon-float {
+    0%   { transform: translateY(0) rotate(-3deg) translateX(0); opacity: 0; }
+    5%   { opacity: 0.07; }
+    50%  { transform: translateY(-50vh) rotate(3deg) translateX(15px); }
+    95%  { opacity: 0.07; }
+    100% { transform: translateY(-110vh) rotate(-5deg) translateX(-10px); opacity: 0; }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  05. PRELOADER — THEMED BALLOON SPINNER                 ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.preloader {
+    background: var(--accent) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.preloader-icon {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+.preloader-icon span {
+    background: var(--primary) !important;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: mef-preloader-pulse 1.4s ease-in-out infinite !important;
+}
+.preloader-icon span:last-child {
+    animation-delay: -0.7s !important;
+    background: color-mix(in srgb, var(--primary) 60%, #fff) !important;
+}
+
+@keyframes mef-preloader-pulse {
+    0%, 100% { transform: scale(0.4); opacity: 0.8; }
+    50%       { transform: scale(1.1); opacity: 0.2; }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  06. HEADER — GLASS EFFECT + SCROLL SHRINK              ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.header.shop {
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+    will-change: transform, box-shadow;
+}
+
+/* When JS adds .mef-header-scrolled */
+.header.shop.mef-header-scrolled {
+    box-shadow: 0 4px 30px rgba(0,0,0,0.5) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Logo hover spin-wobble */
+.premium-logo-wrapper a img {
+    transition: transform var(--anim-mid) var(--anim-bounce) !important;
+}
+.premium-logo-wrapper a:hover img {
+    transform: scale(1.08) rotate(-2deg) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  07. NAVIGATION LINK ANIMATIONS                         ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.premium-main-menu > li > a {
+    position: relative;
+    overflow: hidden;
+}
+/* Animated underline from center */
+.premium-main-menu > li > a::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    right: 50%;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: left var(--anim-mid) var(--anim-ease),
+                right var(--anim-mid) var(--anim-ease);
+}
+.premium-main-menu > li:hover > a::after,
+.premium-main-menu > li.active > a::after {
+    left: 0;
+    right: 0;
+}
+
+/* Right-icons hover glow */
+.premium-right-icons .single-icon {
+    position: relative;
+    border-radius: 50%;
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+}
+.premium-right-icons .single-icon::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: var(--primary);
+    opacity: 0;
+    transform: scale(0.6);
+    transition: all var(--anim-mid) var(--anim-ease);
+    z-index: -1;
+}
+.premium-right-icons .single-icon:hover::before {
+    opacity: 0.12;
+    transform: scale(1);
+}
+
+/* Cart count badge bounce on load */
+.total-count {
+    animation: mef-badge-bounce 0.5s var(--anim-bounce) both;
+    animation-play-state: running;
+}
+@keyframes mef-badge-bounce {
+    0%   { transform: scale(0); }
+    70%  { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  08. HERO / CAROUSEL ENHANCEMENTS                       ║
+   ╚══════════════════════════════════════════════════════════╝ */
+#Gslider .carousel-item {
+    transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1) !important;
+}
+#Gslider .carousel-inner img {
+    transition: transform 8s ease !important;
+    transform: scale(1.06);
+}
+#Gslider .carousel-item.active img {
+    transform: scale(1);
+}
+
+/* Caption entrance */
+#Gslider .carousel-item.active .carousel-caption h1 {
+    animation: mef-fadeInDown 0.9s var(--anim-ease) both 0.2s;
+}
+#Gslider .carousel-item.active .carousel-caption p {
+    animation: mef-fadeInUp 0.9s var(--anim-ease) both 0.45s;
+}
+#Gslider .carousel-item.active .carousel-caption .btn {
+    animation: mef-fadeInUp 0.9s var(--anim-spring) both 0.65s;
+}
+
+/* CTA button ripple */
+#Gslider .carousel-caption .btn {
+    background: var(--primary) !important;
+    position: relative;
+    overflow: hidden;
+    border: none !important;
+    letter-spacing: 0.5px;
+}
+#Gslider .carousel-caption .btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.25);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+#Gslider .carousel-caption .btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  09. SECTION REVEAL (JS-powered scroll triggers)        ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.section-title,
+.shop-section-title {
+    position: relative;
+    overflow: hidden;
+}
+.section-title h2,
+.shop-section-title h1 {
+    position: relative;
+    display: inline-block;
+}
+/* Animated underline on section headings */
+.section-title h2::after,
+.shop-section-title h1::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), transparent);
+    border-radius: 2px;
+    transition: width 1s var(--anim-ease);
+}
+.mef-visible .section-title h2::after,
+.mef-visible .shop-section-title h1::after,
+.section-title.mef-visible h2::after,
+.shop-section-title.mef-visible h1::after {
+    width: 100%;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  10. PRODUCT CARDS — LIFT, SHINE & QUICK-VIEW           ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.single-product {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--anim-mid) var(--anim-ease),
+                box-shadow var(--anim-mid) var(--anim-ease) !important;
+    position: relative;
+}
+
+.single-product:hover {
+    transform: translateY(-10px) !important;
+    box-shadow: var(--shadow-lg), var(--shadow-primary) !important;
+}
+
+/* Shine sweep on hover */
+.single-product .product-img {
+    position: relative;
+    overflow: hidden;
+}
+.single-product .product-img::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255,255,255,0.35) 50%,
+        transparent 60%
+    );
+    transition: left 0.6s var(--anim-ease);
+    z-index: 2;
+    pointer-events: none;
+}
+.single-product:hover .product-img::before {
+    left: 150%;
+}
+
+/* Product image smooth zoom */
+.single-product .product-img .default-img,
+.single-product .product-img .hover-img {
+    transition: transform 0.5s var(--anim-ease), opacity 0.4s ease !important;
+}
+.single-product:hover .product-img .default-img {
+    transform: scale(1.07);
+}
+
+/* Button head slide up from bottom */
+.single-product .button-head {
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform var(--anim-mid) var(--anim-ease),
+                opacity var(--anim-mid) ease !important;
+}
+.single-product:hover .button-head {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+}
+
+/* Product action buttons */
+.product-action a,
+.product-action-2 a {
+    position: relative;
+    overflow: hidden;
+    transition: all var(--anim-fast) var(--anim-ease) !important;
+}
+.product-action a:hover {
+    background: var(--primary) !important;
+    color: #fff !important;
+    transform: scale(1.05);
+}
+.product-action-2 a {
+    background: var(--accent) !important;
+}
+.product-action-2 a:hover {
+    background: var(--primary) !important;
+    letter-spacing: 1px;
+}
+
+/* Price tag pop */
+.product-price span {
+    color: var(--primary) !important;
+    font-weight: 700;
+    transition: transform var(--anim-fast) var(--anim-bounce);
+    display: inline-block;
+}
+.single-product:hover .product-price span {
+    transform: scale(1.1);
+}
+
+/* CherishX Specific Card Elements */
+.experience-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    background: var(--primary);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.single-product .product-content {
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important;
+    justify-content: space-between !important;
+    background: #ffffff !important;
+}
+.single-product .product-content h3 {
+    margin: 0 0 6px 0 !important;
+    min-height: 44px;
+}
+.single-product .product-content h3 a {
+    font-size: 14.5px !important;
+    font-weight: 600 !important;
+    color: #212121 !important;
+    line-height: 1.4 !important;
+}
+.card-location-info {
+    display: flex;
+    align-items: center;
+    color: #777777;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+.card-location-info i {
+    color: var(--primary);
+    margin-right: 4px;
+    font-size: 13px;
+}
+.card-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+.card-price-row .new-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+.card-price-row .old-price {
+    font-size: 13px;
+    color: #999;
+    text-decoration: line-through;
+}
+.card-book-btn {
+    background: var(--primary) !important;
+    color: #ffffff !important;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-align: center;
+    display: block;
+    width: 100%;
+    padding: 9px 0;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    border: none !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 6px rgba(233,30,140,0.15);
+}
+.card-book-btn:hover {
+    background: var(--primary-dark) !important;
+    color: #ffffff !important;
+    box-shadow: 0 4px 12px rgba(233,30,140,0.3);
+}
+
+/* Condition badges */
+.single-product .new,
+.single-product .hot,
+.single-product .price-dec,
+.single-product .out-of-stock {
+    animation: mef-badge-pulse 2.5s ease-in-out infinite;
+    border-radius: 4px;
+}
+@keyframes mef-badge-pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.05); }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  11. CATEGORY BANNERS — ZOOM & COLOR OVERLAY            ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.small-banner .single-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.small-banner .single-banner img {
+    transition: transform 0.6s var(--anim-ease) !important;
+    width: 100%;
+    display: block;
+}
+.small-banner .single-banner:hover img {
+    transform: scale(1.08) !important;
+}
+.small-banner .single-banner .content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    transform: translateY(5px);
+    transition: transform var(--anim-mid) var(--anim-ease);
+}
+.small-banner .single-banner:hover .content {
+    transform: translateY(0);
+}
+.small-banner .single-banner .content h3 {
+    color: #fff;
+    margin-bottom: 8px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+.small-banner .single-banner .content a {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--primary);
+    color: #fff !important;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all var(--anim-fast) var(--anim-ease) !important;
+    transform: translateY(4px);
+    opacity: 0;
+}
+.small-banner .single-banner:hover .content a {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Medium banner */
+.midium-banner .single-banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+.midium-banner .single-banner img {
+    transition: transform 0.7s var(--anim-ease) !important;
+    width: 100%;
+}
+.midium-banner .single-banner:hover img {
+    transform: scale(1.06) !important;
+}
+.midium-banner .single-banner .content {
+    transition: all var(--anim-mid) var(--anim-ease);
+}
+.midium-banner .single-banner:hover .content {
+    background: rgba(0,0,0,0.55);
+}
+.midium-banner .single-banner .content span {
+    color: var(--primary) !important;
+}
+.midium-banner .single-banner .content a {
+    background: var(--primary) !important;
+    transition: all var(--anim-mid) var(--anim-bounce) !important;
+}
+.midium-banner .single-banner .content a:hover {
+    transform: scale(1.06) translateY(-2px) !important;
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 50%, transparent) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  12. BUTTONS — RIPPLE, GRADIENT & GLOW                  ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.btn {
+    position: relative !important;
+    overflow: hidden !important;
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+    border-radius: 6px !important;
+}
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.5s ease, height 0.5s ease, opacity 0.4s ease;
+    pointer-events: none;
+}
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+}
+
+/* Primary action button */
+.btn.ws-btn,
+.add-to-cart .btn {
+    background: var(--primary) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--primary) 40%, transparent);
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+}
+.btn.ws-btn:hover,
+.add-to-cart .btn:hover {
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--primary) 60%, transparent) !important;
+    transform: translateY(-3px) !important;
+}
+
+/* Checkout / view cart buttons */
+.header .shopping-item .bottom .btn {
+    background: var(--accent) !important;
+    border-radius: 6px !important;
+    letter-spacing: 0.5px;
+}
+.header .shopping-item .bottom .btn:hover {
+    background: var(--primary) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  13. FILTER BUTTONS (Product Category Tabs)             ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.filter-tope-group .btn {
+    border-radius: 25px !important;
+    padding: 8px 20px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.3px;
+    margin: 4px !important;
+    border: 1.5px solid #ddd !important;
+    background: transparent !important;
+    color: #555 !important;
+    transition: all var(--anim-mid) var(--anim-spring) !important;
+}
+.filter-tope-group .btn:hover,
+.filter-tope-group .btn.how-active1 {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border-color: var(--primary) !important;
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--primary) 40%, transparent) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  14. SERVICES STRIP — ICON FLOAT & CARD HOVER           ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.shop-services .single-service {
+    padding: 30px 20px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+    text-align: center;
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+    position: relative;
+    overflow: hidden;
+    border: 1.5px solid transparent;
+}
+.shop-services .single-service::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 50%, #000));
+    opacity: 0;
+    transition: opacity var(--anim-mid) ease;
+    z-index: 0;
+}
+.shop-services .single-service:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: var(--shadow-md), var(--shadow-primary) !important;
+    border-color: var(--primary) !important;
+}
+.shop-services .single-service:hover::before {
+    opacity: 0.06;
+}
+.shop-services .single-service > * {
+    position: relative;
+    z-index: 1;
+}
+.shop-services .single-service i {
+    font-size: 36px !important;
+    color: var(--primary) !important;
+    display: block;
+    margin-bottom: 12px;
+    animation: mef-icon-float 3s ease-in-out infinite;
+    transition: transform var(--anim-mid) var(--anim-bounce);
+}
+.shop-services .single-service:hover i {
+    transform: scale(1.2) rotate(-5deg);
+    animation-play-state: paused;
+}
+.shop-services .single-service:nth-child(2) i { animation-delay: -0.75s; }
+.shop-services .single-service:nth-child(3) i { animation-delay: -1.5s; }
+.shop-services .single-service:nth-child(4) i { animation-delay: -2.25s; }
+
+@keyframes mef-icon-float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+}
+
+.shop-services .single-service h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 6px;
+    transition: color var(--anim-fast) ease;
+}
+.shop-services .single-service:hover h4 {
+    color: var(--primary);
+}
+.shop-services .single-service p {
+    font-size: 13px;
+    color: #888;
+    margin: 0;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  15. BLOG CARDS                                         ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.shop-single-blog {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+    background: #fff;
+}
+.shop-single-blog:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: var(--shadow-lg) !important;
+}
+.shop-single-blog > img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.6s var(--anim-ease) !important;
+}
+.shop-single-blog:hover > img {
+    transform: scale(1.06) !important;
+}
+.shop-single-blog .content {
+    padding: 20px;
+}
+.shop-single-blog .content .title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-weight: 600;
+    color: #222 !important;
+    font-size: 15px;
+    transition: color var(--anim-fast) ease !important;
+}
+.shop-single-blog .content .title:hover {
+    color: var(--primary) !important;
+}
+.shop-single-blog .content .more-btn {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary) !important;
+    position: relative;
+    padding-bottom: 2px;
+}
+.shop-single-blog .content .more-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--primary);
+    transition: width var(--anim-mid) var(--anim-ease);
+}
+.shop-single-blog .content .more-btn:hover::after {
+    width: 100%;
+}
+.shop-single-blog .content .date {
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  16. SHOP HOME LIST (Latest Items)                      ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.single-list {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+}
+.single-list:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+.single-list .list-image {
+    overflow: hidden;
+}
+.single-list .list-image img {
+    transition: transform 0.5s var(--anim-ease) !important;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.single-list:hover .list-image img {
+    transform: scale(1.08) !important;
+}
+.single-list .list-image .buy {
+    background: var(--primary) !important;
+    transition: all var(--anim-mid) var(--anim-bounce) !important;
+}
+.single-list .list-image .buy:hover {
+    transform: scale(1.15) !important;
+}
+.single-list .content .title a:hover {
+    color: var(--primary) !important;
+}
+.single-list .content .price {
+    color: var(--primary) !important;
+    font-weight: 700;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  17. NEWSLETTER SECTION                                 ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.newsletter-area {
+    position: relative;
+    overflow: hidden;
+}
+.newsletter-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+        var(--primary),
+        color-mix(in srgb, var(--primary) 70%, #000) 100%
+    );
+    z-index: 0;
+}
+.newsletter-area > * {
+    position: relative;
+    z-index: 1;
+}
+.newsletter-area .inner-content input[type="email"] {
+    border-radius: 6px 0 0 6px;
+    border: none;
+    transition: box-shadow var(--anim-mid) ease;
+}
+.newsletter-area .inner-content input[type="email"]:focus {
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    outline: none;
+}
+.newsletter-area .inner-content button {
+    background: var(--accent) !important;
+    border-radius: 0 6px 6px 0;
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+}
+.newsletter-area .inner-content button:hover {
+    background: color-mix(in srgb, var(--accent) 80%, #fff) !important;
+    transform: scale(1.02) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  18. FOOTER                                             ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.footer {
+    background: color-mix(in srgb, var(--accent) 95%, #000) !important;
+    position: relative;
+    overflow: hidden;
+}
+.footer::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+.footer .single-footer h4 {
+    color: #fff;
+    font-weight: 700;
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+}
+.footer .single-footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: width 0.5s var(--anim-ease);
+}
+.footer .single-footer:hover h4::after {
+    width: 60px;
+}
+.footer .single-footer.links ul li a {
+    color: #aaa !important;
+    transition: all var(--anim-fast) ease !important;
+    display: inline-block;
+    padding: 3px 0;
+}
+.footer .single-footer.links ul li a:hover {
+    color: var(--primary) !important;
+    transform: translateX(5px);
+}
+.footer .single-footer.about .text {
+    color: #aaa;
+    line-height: 1.8;
+}
+.footer .single-footer.about .call span a {
+    color: var(--primary) !important;
+    font-weight: 600;
+}
+.footer .copyright {
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer .copyright .left p {
+    color: #888;
+}
+.footer .copyright .left p a {
+    color: var(--primary) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  19. SCROLL-UP BUTTON — PULSE GLOW                     ║
+   ╚══════════════════════════════════════════════════════════╝ */
+#scrollUp i {
+    background: var(--primary) !important;
+    color: #fff !important;
+    border-radius: 50% !important;
+    animation: mef-scrollup-pulse 2s ease-in-out infinite;
+}
+@keyframes mef-scrollup-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 60%, transparent); }
+    50%       { box-shadow: 0 0 0 10px transparent; }
+}
+#scrollUp i:hover {
+    animation: none;
+    transform: translateY(-4px) scale(1.1);
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  20. FLASH MESSAGES / ALERTS                            ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.alert {
+    border-radius: 8px !important;
+    border: none !important;
+    animation: mef-slideInDown 0.5s var(--anim-spring) both;
+    box-shadow: var(--shadow-md) !important;
+}
+.alert-success {
+    background: linear-gradient(135deg, #10b981, #059669) !important;
+    color: #fff !important;
+}
+.alert-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    color: #fff !important;
+}
+@keyframes mef-slideInDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  21. QUICK VIEW MODAL                                   ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.modal.fade .modal-dialog {
+    transform: scale(0.9) translateY(-20px) !important;
+    transition: transform 0.35s var(--anim-spring) !important;
+}
+.modal.show .modal-dialog {
+    transform: scale(1) translateY(0) !important;
+}
+.modal-content {
+    border-radius: 14px !important;
+    border: none !important;
+    box-shadow: var(--shadow-lg) !important;
+    overflow: hidden;
+}
+.modal-header {
+    border-bottom: none !important;
+    padding: 12px 16px 0 !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  22. WISHLIST & CART ITEMS (Header Dropdown)            ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.sinlge-bar.shopping .shopping-item {
+    border-radius: 10px !important;
+    border: 1px solid #f0f0f0 !important;
+    box-shadow: var(--shadow-lg) !important;
+    transform: translateY(16px) !important;
+    transition: all var(--anim-mid) var(--anim-spring) !important;
+}
+.sinlge-bar.shopping:hover .shopping-item {
+    transform: translateY(0) !important;
+}
+.header .shopping-list .cart-img img {
+    transition: transform var(--anim-mid) var(--anim-ease) !important;
+    border-radius: 6px !important;
+}
+.header .shopping-list .cart-img:hover img {
+    transform: scale(1.1) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  23. OWL CAROUSEL (Hot Items) — Dot Styling             ║
+   ╚══════════════════════════════════════════════════════════╝ */
+.owl-carousel .owl-dot span {
+    background: #ddd !important;
+    transition: all var(--anim-mid) var(--anim-ease) !important;
+}
+.owl-carousel .owl-dot.active span,
+.owl-carousel .owl-dot:hover span {
+    background: var(--primary) !important;
+    transform: scale(1.4) !important;
+}
+.owl-carousel .owl-nav button {
+    transition: all var(--anim-fast) var(--anim-ease) !important;
+}
+.owl-carousel .owl-nav button:hover {
+    background: var(--primary) !important;
+    transform: scale(1.1) !important;
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  24. RESPONSIVE ADJUSTMENTS                             ║
+   ╚══════════════════════════════════════════════════════════╝ */
+@media (max-width: 768px) {
+    .single-product:hover {
+        transform: translateY(-5px) !important;
+    }
+    .shop-services .single-service:hover {
+        transform: translateY(-4px) !important;
+    }
+    .small-banner .single-banner .content a {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    /* Reduce balloon count on mobile */
+    .mef-balloon:nth-child(n+5) {
+        display: none;
+    }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  25. PREMIUM ANIMATIONS — ROSË NOIR EDITION             ║
+   ╚══════════════════════════════════════════════════════════╝ */
+
+/* ── 25a. SHIMMER TEXT (Gradient sweep for headings) ── */
+.mef-shimmer-text {
+    background: linear-gradient(
+        135deg,
+        var(--primary) 0%,
+        var(--accent) 25%,
+        var(--gold) 50%,
+        var(--accent) 75%,
+        var(--primary) 100%
+    );
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: mef-shimmer-sweep 4s ease-in-out infinite;
+}
+@keyframes mef-shimmer-sweep {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ── 25b. GLOW PULSE (CTA buttons, badges) ── */
+.mef-glow-pulse {
+    animation: mef-glow-pulse 2s ease-in-out infinite;
+}
+@keyframes mef-glow-pulse {
+    0%, 100% {
+        box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 30%, transparent),
+                    0 0 20px color-mix(in srgb, var(--primary) 15%, transparent);
+    }
+    50% {
+        box-shadow: 0 0 16px color-mix(in srgb, var(--primary) 50%, transparent),
+                    0 0 40px color-mix(in srgb, var(--primary) 25%, transparent);
+    }
+}
+
+/* ── 25c. SPARKLE OVERLAY (Hero / featured sections) ── */
+.mef-sparkle-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+}
+.mef-sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+    animation: mef-sparkle-float linear infinite;
+    opacity: 0;
+}
+.mef-sparkle:nth-child(1)  { left: 10%; top: 20%; width: 3px; height: 3px; animation-duration: 3s; animation-delay: 0s; }
+.mef-sparkle:nth-child(2)  { left: 25%; top: 70%; width: 5px; height: 5px; animation-duration: 4s; animation-delay: 0.5s; }
+.mef-sparkle:nth-child(3)  { left: 40%; top: 30%; width: 2px; height: 2px; animation-duration: 3.5s; animation-delay: 1s; }
+.mef-sparkle:nth-child(4)  { left: 55%; top: 80%; width: 4px; height: 4px; animation-duration: 4.5s; animation-delay: 0.3s; }
+.mef-sparkle:nth-child(5)  { left: 70%; top: 15%; width: 3px; height: 3px; animation-duration: 3.2s; animation-delay: 1.5s; }
+.mef-sparkle:nth-child(6)  { left: 85%; top: 60%; width: 5px; height: 5px; animation-duration: 3.8s; animation-delay: 0.8s; }
+.mef-sparkle:nth-child(7)  { left: 50%; top: 40%; width: 2px; height: 2px; animation-duration: 4.2s; animation-delay: 2s; }
+.mef-sparkle:nth-child(8)  { left: 15%; top: 90%; width: 4px; height: 4px; animation-duration: 3s; animation-delay: 1.2s; }
+.mef-sparkle:nth-child(9)  { left: 90%; top: 25%; width: 3px; height: 3px; animation-duration: 3.6s; animation-delay: 0.7s; }
+.mef-sparkle:nth-child(10) { left: 35%; top: 55%; width: 2px; height: 2px; animation-duration: 4s; animation-delay: 1.8s; }
+
+@keyframes mef-sparkle-float {
+    0%   { transform: translateY(0) scale(0); opacity: 0; }
+    20%  { opacity: 0.9; }
+    50%  { transform: translateY(-20px) scale(1.2); opacity: 0.6; }
+    80%  { opacity: 0.3; }
+    100% { transform: translateY(-40px) scale(0); opacity: 0; }
+}
+
+/* ── 25d. 3D TILT CARD (Premium product card hover) ── */
+.mef-tilt-card {
+    perspective: 800px;
+}
+.mef-tilt-card .mef-tilt-inner {
+    transition: transform 0.4s var(--anim-ease);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+.mef-tilt-card:hover .mef-tilt-inner {
+    transform: rotateX(2deg) rotateY(2deg) translateZ(10px);
+}
+
+/* Shine reflection on tilt cards */
+.mef-tilt-card .mef-tilt-inner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.3) 0%,
+        transparent 50%,
+        rgba(255,255,255,0.05) 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 3;
+}
+.mef-tilt-card:hover .mef-tilt-inner::after {
+    opacity: 1;
+}
+
+/* ── 25e. BOUNCE ENTRANCE (Occasion cards, service items) ── */
+.mef-bounce-in {
+    animation: mef-bounce-in 0.6s var(--anim-spring) both;
+}
+@keyframes mef-bounce-in {
+    0%   { opacity: 0; transform: scale(0.5) translateY(30px); }
+    60%  { opacity: 1; transform: scale(1.05) translateY(-5px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── 25f. ROTATING BADGE (for "Hot Seller" badges) ── */
+.mef-rotate-badge {
+    animation: mef-rotate-badge 8s linear infinite;
+}
+@keyframes mef-rotate-badge {
+    0%   { transform: rotate(0deg); }
+    25%  { transform: rotate(3deg); }
+    75%  { transform: rotate(-3deg); }
+    100% { transform: rotate(0deg); }
+}
+
+/* ── 25g. COUNTER UP (Number animation) ── */
+.mef-counter {
+    display: inline-block;
+    font-feature-settings: "tnum";
+}
+.mef-counter-counted {
+    animation: mef-counter-pop 0.3s var(--anim-bounce);
+}
+@keyframes mef-counter-pop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ── 25h. CURTAIN REVEAL (Image reveal on scroll) ── */
+.mef-curtain-reveal {
+    position: relative;
+    overflow: hidden;
+}
+.mef-curtain-reveal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--primary);
+    z-index: 2;
+    transform: translateX(-100%);
+    transition: transform 0.8s var(--anim-ease);
+}
+.mef-curtain-reveal.mef-visible::before {
+    transform: translateX(100%);
+}
+.mef-curtain-reveal img {
+    transform: scale(1.1);
+    transition: transform 0.8s var(--anim-ease) 0.2s;
+}
+.mef-curtain-reveal.mef-visible img {
+    transform: scale(1);
+}
+
+/* ── 25i. WAVE DIVIDER (Section separator) ── */
+.mef-wave-divider {
+    position: relative;
+    height: 60px;
+    overflow: hidden;
+}
+.mef-wave-divider::before {
+    content: '';
+    position: absolute;
+    left: -50%;
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 0%, var(--primary-light) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: mef-wave-slide 6s ease-in-out infinite;
+}
+@keyframes mef-wave-slide {
+    0%, 100% { transform: translateX(-5%) scaleY(1); }
+    50%      { transform: translateX(5%) scaleY(1.2); }
+}
+
+/* ── 25j. GRADIENT BG SHIFT (Animated background sections) ── */
+.mef-gradient-bg {
+    background: linear-gradient(
+        135deg,
+        var(--primary-light) 0%,
+        var(--accent-light) 25%,
+        var(--primary-light) 50%,
+        var(--accent-light) 75%,
+        var(--primary-light) 100%
+    );
+    background-size: 400% 400%;
+    animation: mef-gradient-shift 12s ease-in-out infinite;
+}
+@keyframes mef-gradient-shift {
+    0%   { background-position: 0% 50%; }
+    25%  { background-position: 100% 0%; }
+    50%  { background-position: 100% 100%; }
+    75%  { background-position: 0% 100%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ── 25k. FLOATING ELEVATION (Cards that subtly float) ── */
+.mef-float-card {
+    animation: mef-float-card 3s ease-in-out infinite;
+}
+@keyframes mef-float-card {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+/* ── 25l. ROTATING BADGE (Pulsing attention badge) ── */
+.mef-rotating-badge {
+    animation: mef-rotating-badge 2s ease-in-out infinite;
+}
+@keyframes mef-rotating-badge {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    25%      { transform: scale(1.05) rotate(-2deg); }
+    75%      { transform: scale(1.05) rotate(2deg); }
+}
+
+/* ── 25m. IMAGE ZOOM ON HOVER (Premium smooth zoom) ── */
+.mef-img-zoom {
+    overflow: hidden;
+}
+.mef-img-zoom img {
+    transition: transform 0.6s var(--anim-ease), filter 0.4s ease;
+}
+.mef-img-zoom:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.05);
+}
+
+/* ── 25m. STAGGER CHAIN (Sequential item reveals) ── */
+.mef-stagger-chain > * {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s var(--anim-ease), transform 0.5s var(--anim-ease);
+}
+.mef-stagger-chain.mef-visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(2) { transition-delay: 0.12s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(3) { transition-delay: 0.19s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(4) { transition-delay: 0.26s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(5) { transition-delay: 0.33s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(6) { transition-delay: 0.40s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(7) { transition-delay: 0.47s; opacity: 1; transform: translateY(0); }
+.mef-stagger-chain.mef-visible > *:nth-child(8) { transition-delay: 0.54s; opacity: 1; transform: translateY(0); }
+
+/* ── 25n. HERO STAGGER ENTRY (Heading, text, CTA) ── */
+.mef-hero-stagger {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mef-hero-stagger.mef-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.mef-hero-stagger-1 { transition-delay: 0.1s; }
+.mef-hero-stagger-2 { transition-delay: 0.3s; }
+.mef-hero-stagger-3 { transition-delay: 0.5s; }
+
+/* ── 25o. CATEGORY BOUNCE-IN (Circular categories) ── */
+.mef-cat-bounce {
+    opacity: 0;
+    transform: translateY(20px) scale(0.85);
+    transition: opacity 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mef-cat-bounce.mef-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ── 25p. SECTION TITLE SCALE REVEAL ── */
+.mef-title-reveal {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mef-title-reveal.mef-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* ── 25q. AMBIENT FLOATING ORBS (Glassmorphic) ── */
+.mef-orb-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.mef-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0;
+    will-change: transform;
+}
+.mef-orb-1 {
+    width: 300px; height: 300px;
+    background: color-mix(in srgb, var(--primary) 15%, transparent);
+    top: -10%; left: -5%;
+    animation: mef-orb-drift-1 12s ease-in-out infinite;
+}
+.mef-orb-2 {
+    width: 200px; height: 200px;
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    bottom: 10%; right: 5%;
+    animation: mef-orb-drift-2 15s ease-in-out infinite;
+}
+.mef-orb-3 {
+    width: 150px; height: 150px;
+    background: color-mix(in srgb, var(--gold) 10%, transparent);
+    top: 40%; left: 60%;
+    animation: mef-orb-drift-3 10s ease-in-out infinite;
+}
+@keyframes mef-orb-drift-1 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+    10%      { opacity: 0.6; }
+    50%      { transform: translate(40px, 30px) scale(1.1); opacity: 0.8; }
+    90%      { opacity: 0.4; }
+}
+@keyframes mef-orb-drift-2 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+    15%      { opacity: 0.5; }
+    50%      { transform: translate(-30px, -40px) scale(1.15); opacity: 0.7; }
+    85%      { opacity: 0.3; }
+}
+@keyframes mef-orb-drift-3 {
+    0%, 100% { transform: translate(0, 0) scale(1); opacity: 0; }
+    20%      { opacity: 0.4; }
+    50%      { transform: translate(20px, -20px) scale(1.2); opacity: 0.6; }
+    80%      { opacity: 0.2; }
+}
+
+/* ── 25r. AMBIENT SPARKLE TWINKLE (Hero background dots) ── */
+.mef-twinkle-container {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.mef-twinkle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffffff;
+    opacity: 0;
+    animation: mef-twinkle-anim 4s ease-in-out infinite;
+}
+.mef-twinkle:nth-child(1)  { left: 15%; top: 25%; width: 2px; height: 2px; animation-delay: 0s;   animation-duration: 3.5s; }
+.mef-twinkle:nth-child(2)  { left: 85%; top: 15%; width: 3px; height: 3px; animation-delay: 0.8s; animation-duration: 4.2s; }
+.mef-twinkle:nth-child(3)  { left: 30%; top: 70%; width: 2px; height: 2px; animation-delay: 1.5s; animation-duration: 3s; }
+.mef-twinkle:nth-child(4)  { left: 70%; top: 50%; width: 4px; height: 4px; animation-delay: 2.2s; animation-duration: 5s; }
+.mef-twinkle:nth-child(5)  { left: 45%; top: 10%; width: 2px; height: 2px; animation-delay: 0.5s; animation-duration: 3.8s; }
+.mef-twinkle:nth-child(6)  { left: 60%; top: 80%; width: 3px; height: 3px; animation-delay: 1.8s; animation-duration: 4.5s; }
+.mef-twinkle:nth-child(7)  { left: 10%; top: 55%; width: 2px; height: 2px; animation-delay: 3s;   animation-duration: 3.2s; }
+.mef-twinkle:nth-child(8)  { left: 90%; top: 70%; width: 3px; height: 3px; animation-delay: 2.5s; animation-duration: 4s; }
+.mef-twinkle:nth-child(9)  { left: 20%; top: 40%; width: 2px; height: 2px; animation-delay: 1.2s; animation-duration: 3.6s; }
+.mef-twinkle:nth-child(10) { left: 75%; top: 30%; width: 4px; height: 4px; animation-delay: 3.5s; animation-duration: 4.8s; }
+.mef-twinkle:nth-child(11) { left: 50%; top: 60%; width: 2px; height: 2px; animation-delay: 0.3s; animation-duration: 3.3s; }
+.mef-twinkle:nth-child(12) { left: 35%; top: 85%; width: 3px; height: 3px; animation-delay: 2s;   animation-duration: 4.1s; }
+
+@keyframes mef-twinkle-anim {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    25%      { opacity: 0.5; transform: scale(1); }
+    50%      { opacity: 0.8; transform: scale(1.3); }
+    75%      { opacity: 0.3; transform: scale(0.8); }
+}
+
+/* ── 25s. CELEBRATION RING (CTA hover effect) ── */
+.mef-celebration-ring {
+    position: relative;
+    overflow: visible !important;
+}
+.mef-celebration-ring::before,
+.mef-celebration-ring::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: inherit;
+    border: 2px solid var(--primary);
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+.mef-celebration-ring:hover::before {
+    animation: mef-ring-expand 0.8s ease-out forwards;
+}
+.mef-celebration-ring:hover::after {
+    animation: mef-ring-expand 0.8s ease-out 0.15s forwards;
+}
+@keyframes mef-ring-expand {
+    0%   { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+/* ── 25t. BADGE GLOW PULSE (New, Hot Seller badges) ── */
+.mef-badge-glow {
+    animation: mef-badge-glow 2.5s ease-in-out infinite;
+}
+@keyframes mef-badge-glow {
+    0%, 100% { box-shadow: 0 0 4px color-mix(in srgb, var(--primary) 30%, transparent); }
+    50%      { box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 50%, transparent), 0 0 24px color-mix(in srgb, var(--accent) 20%, transparent); }
+}
+
+/* ╔══════════════════════════════════════════════════════════╗
+   ║  26. ACCESSIBILITY: respect reduce-motion preference    ║
+   ╚══════════════════════════════════════════════════════════╝ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .mef-balloon,
+    .mef-sparkle,
+    .mef-orb,
+    .mef-twinkle { display: none; }
+}
